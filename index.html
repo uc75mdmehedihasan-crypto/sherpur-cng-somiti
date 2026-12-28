@@ -1530,7 +1530,7 @@
         secPhone: '০১৯২২৮৯৫৮৯৬',
         paymentNumber: '01791132269',
         whatsappNumber: '01615692274',
-        cloudApiUrl: '',
+        cloudApiUrl: 'https://script.google.com/macros/s/AKfycbwaxOPTzMibZhVFH6nOnp-c-qIzWxAS__ZsycM2OmLjs23F_2-rMmQKSoSz6A2VR1L1/exec',
         adminPhone: '01615692274',
         adminCredHash: 'b7b9c1fbaa270ec8be446e8bab2107897637e48d13ad76e1ccd17ace5b3a3257',
         themeKey: 'official',
@@ -1819,7 +1819,12 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            if (parsed.settings) {
+              state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+              if (!(state.settings.cloudApiUrl || '').trim()) {
+                state.settings.cloudApiUrl = DEFAULT_SETTINGS.cloudApiUrl;
+              }
+            }
             if (!state.settings.adminCredHash || state.settings.adminCredHash === 'f7b8d8a5ede2ec468ef5693085c2e8217f20ce217e5608bba64e21a0ee73d0d7') {
               state.settings.adminPhone = DEFAULT_SETTINGS.adminPhone;
               state.settings.adminCredHash = DEFAULT_SETTINGS.adminCredHash;
